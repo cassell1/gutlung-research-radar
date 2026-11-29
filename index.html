@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>肠肺轴研究雷达 · Gut–Lung Literature Radar</title>
+  <meta name="description" content="AKK-EV、肠肺轴、细菌囊泡、呼吸AI与共病机制文献监测看板。支持历史去重索引查询、日报归档与检索审计。" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+ <div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <div class="brand" role="banner">
+      <div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none"><path d="M12 10c8 0 8 24 20 24M32 10c-8 0-8 24-20 24" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><circle cx="12" cy="10" r="4" fill="currentColor"/><circle cx="32" cy="10" r="4" fill="#8CE6D9"/><circle cx="12" cy="34" r="4" fill="#8CE6D9"/><circle cx="32" cy="34" r="4" fill="currentColor"/></svg></div>
+      <div><div class="brand-en">GUT · LUNG</div><div class="brand-cn">医学研究雷达</div></div>
+    </div>
+    <div class="sidebar-tag">LITERATURE INTELLIGENCE <span class="tag-dot"></span></div>
+    <div class="nav-section">研究工作台</div>
+    <nav class="nav-list" id="nav-list">
+      <button class="nav-link active" data-view="overview"><span class="nav-ico">▦</span><span>概览首页</span></button>
+      <button class="nav-link" data-view="reports"><span class="nav-ico">▤</span><span>每日文献报告</span></button>
+      <button class="nav-link" data-view="library"><span class="nav-ico">▧</span><span>历史文献索引</span></button>
+      <button class="nav-link" data-view="quality"><span class="nav-ico">◫</span><span>检索质量审计</span></button>
+      <button class="nav-link" data-view="strategy"><span class="nav-ico">⌘</span><span>搜索策略</span></button>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-state">
+      <div class="sidebar-state-top"><span class="pulse"></span> 索引数据快照</div>
+      <strong id="sidebar-index-date">2026-11-25</strong>
+      <p>网页会如实区分“已收录”“未核实”“日报部分完成”，不以展示代替检索。</p>
+    </div>
+    <div class="sidebar-bottom">RESEARCH FIRST. DESIGN SECOND.<small>医学与科研参考 · 不替代原始文献</small></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-left"><button id="mobileMenu" class="mobile-menu" aria-label="展开菜单">☰</button><span class="breadcrumb">研究情报 / <b id="breadcrumb">概览首页</b></span></div>
+      <div class="topbar-right"><span class="date-label" id="todayText"></span><a class="sheet-link" id="masterSheetLink" href="https://docs.google.com/spreadsheets/d/1944pMv3qR-sel8DKFbLN9Tkkit-ddvUA0s7BFGzmD4U/edit" target="_blank" rel="noopener">主索引表 ↗</a></div>
+    </header>
+    <main id="main" class="main">
+      <section class="view active" id="view-overview">
+        <div class="hero"><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 440 320" fill="none"><circle cx="290" cy="140" r="148" stroke="white" stroke-opacity=".10"/><circle cx="290" cy="140" r="105" stroke="white" stroke-opacity=".14"/><circle cx="290" cy="140" r="65" stroke="white" stroke-opacity=".16"/><circle cx="290" cy="140" r="15" fill="#8be7da"/><path d="M176 186 242 87l98 84-50 84-90-20Z" stroke="#8be7da" stroke-opacity=".6" stroke-width="2"/><circle cx="176" cy="186" r="9" fill="#8be7da"/><circle cx="242" cy="87" r="8" fill="#b2cdfc"/><circle cx="340" cy="171" r="11" fill="#8be7da"/><circle cx="290" cy="255" r="8" fill="#b2cdfc"/><circle cx="200" cy="235" r="6" fill="#8be7da"/><path d="M64 264c68-20 94-93 145-92s83 59 173-6" stroke="white" stroke-opacity=".20" stroke-width="2" stroke-dasharray="4 8"/></svg></div>
+        <div class="hero-kicker">GUT–LUNG AXIS & MICROBIAL VESICLES <span class="tiny-star">✳</span> DAILY MONITOR</div>
+        <h1>把重要的新研究，<br/><em>留在你的视野里。</em></h1>
+        <p>围绕AKK-EV肺癌机制、细菌囊泡、肠肺轴与呼吸AI，持续整理值得细读的证据。<br/>从论文发现，到实验启发，再到检索质量审计。</p>
+        <div class="hero-actions"><button class="button-primary" data-go="reports">查看最新日报 <span>↗</span></button><button class="button-ghost" data-go="library">检索文献库 <span>⌕</span></button></div>
+        <div class="hero-foot">当前为已保存数据快照 · 非实时网络检索</div>
+        </div>
+        <div class="snapshot-note" id="snapshot-note"></div>
+        <div class="metrics" id="metrics"></div>
+        <div class="section-grid">
+          <section class="panel priority-panel">
+            <div class="panel-title-row"><div><span class="eyebrow">EDITOR'S PICKS</span><h2>最值得关注的研究</h2></div><button class="link-button" data-go="library">全部文献 <span>↗</span></button></div>
+            <div id="priority-list" class="priority-list"></div>
+          </section>
+          <section class="panel quality-panel">
+            <div class="panel-title-row"><div><span class="eyebrow">QUALITY MONITOR</span><h2>检索执行状态</h2></div><span class="dot-badge" id="overview-quality">部分完成</span></div>
+            <p class="muted small" id="quality-intro"></p>
+            <div id="module-audit" class="audit-mini-list"></div>
+            <button class="subtle-button" data-go="quality">查看完整质量审计 <span>↗</span></button>
+          </section>
+        </div>
+        <section class="panel latest-panel"><div class="panel-title-row"><div><span class="eyebrow">RECENTLY INDEXED</span><h2>最近收录</h2></div><span class="muted small">以下日期为首次收录日期，不一定是论文首次发表日期</span></div><div class="article-grid" id="recent-indexed"></div></section>
+      </section>
+
+      <section class="view" id="view-reports">
+        <div class="pageheading"><div><div class="eyebrow">CURATED DAILY REPORTS</div><h1>每日文献报告</h1><p>按日期回顾重点论文、研究启示和质量审计；明确标注检索是否完整。</p></div><div class="head-actions"><select id="reportSelect" class="select-control" aria-label="选择日报日期"></select></div></div>
+        <div id="report-content"></div>
+      </section>
+
+      <section class="view" id="view-library">
+        <div class="pageheading"><div><div class="eyebrow">HISTORICAL DEDUPLICATED INDEX</div><h1>历史文献索引</h1><p>直接使用现有Google Sheets导出的真实记录，支持检索、日期筛选和DOI跳转。</p></div><div class="head-actions"><button id="exportCsv" class="outline-button">导出当前结果 CSV ↓</button></div></div>
+        <div class="filterbar">
+          <label class="searchbox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input type="search" id="searchInput" placeholder="搜索题名、DOI、PMID、期刊、机制关键词…" autocomplete="off"/></label>
+          <select id="moduleFilter" class="select-control" aria-label="按模块筛选"><option value="">所有模块</option><option value="A">A · AKK 肿瘤机制</option><option value="B">B · 其他细菌 EV</option><option value="C">C · 肠肺轴微生物组</option><option value="D">D · 呼吸 AI 与 mNGS</option><option value="E">E · 共病及网络机制</option></select>
+          <select id="periodFilter" class="select-control" aria-label="时间范围"><option value="">全部首发日期</option><option value="7">近7天</option><option value="30">近30天</option><option value="90">近90天</option></select>
+          <select id="sortFilter" class="select-control" aria-label="排序"><option value="online">按首次在线日期</option><option value="seen">按首次收录日期</option><option value="journal">按期刊名称</option></select>
+        </div>
+        <div class="list-meta"><span id="resultsCount"></span><button id="clearFilters" class="text-only">清空筛选</button></div>
+        <div class="library-list" id="library-list"></div><div class="pagination" id="pagination"></div>
+      </section>
+
+      <section class="view" id="view-quality">
+        <div class="pageheading"><div><div class="eyebrow">SEARCH QUALITY & TRACEABILITY</div><h1>检索质量审计</h1><p>保证“真正执行检索”优先于“按时生成漂亮报告”。</p></div></div>
+        <div class="audit-status-hero" id="audit-state"></div>
+        <div class="panel"><div class="panel-title-row"><div><span class="eyebrow">LATEST RUN</span><h2>五模块逐项验收</h2></div><span class="muted small">以最近一份已记录日报为准</span></div><div id="fullAudit" class="audit-table-wrap"></div></div>
+        <div class="two-panels"><section class="panel"><span class="eyebrow">QUALITY GATES</span><h2>完成的判定标准</h2><div class="checklist" id="qaGates"></div></section><section class="panel"><span class="eyebrow">PROVENANCE</span><h2>数据从哪里来</h2><div class="provenance-list"><div><strong>Google Sheets · 主历史索引</strong><span>论文题名、DOI、PMID、日期、轨道和指标</span></div><div><strong>PubMed / 期刊官网</strong><span>首发日期、摘要和正式书目标识优先核验</span></div><div><strong>自动日报记录</strong><span>检索进度与质量等级；部分完成必须如实显示</span></div><div><strong>当前网站</strong><span>只展示已导入数据；不自行判断新文，也不制造“已检索”状态</span></div></div></section></div>
+      </section>
+
+      <section class="view" id="view-strategy">
+        <div class="pageheading"><div><div class="eyebrow">SEARCH PROTOCOL · VERSION 2026.11</div><h1>五模块检索策略</h1><p>高召回短检索式、交叉核验与历史去重相结合；不靠增加关键词堆数量。</p></div></div>
+        <div class="strategy-steps"><div><strong>01</strong><span>读取历史索引</span></div><div><strong>02</strong><span>五模块实际检索</span></div><div><strong>03</strong><span>来源与首发核验</span></div><div><strong>04</strong><span>独立评分与报告</span></div><div><strong>05</strong><span>回写及执行审计</span></div></div>
+        <div class="module-cards" id="strategyModules"></div>
+        <div class="two-panels"><section class="panel"><span class="eyebrow">SCORING SYSTEM</span><h2>独立评分 · 100分</h2><div id="scoringChart"></div></section><section class="panel"><span class="eyebrow">NO FAKE COMPLETION</span><h2>坚持的底线</h2><p class="strategy-callout">新论文必须核实原始发表日期。无法访问PubMed或期刊，不会被写成“检索无结果”。无法完成某个模块时，日报只能标记为“部分完成”或“未完成”。</p><p class="muted small">期刊IF、JCR和中科院分区分别记录来源与版本；数据库重索引旧文不进入近期Top10。网站内容是研究辅助信息，请回到出版社原文核对重要方法。</p></section></div>
+      </section>
+    </main>
+    <footer class="footer"><span>© 2026 Gut–Lung Literature Radar · Research reference</span><span>本网页展示静态快照 · 研究结论以原文为准</span></footer>
+  </div>
+ </div>
+ <div id="drawerOverlay" class="drawer-overlay" hidden></div>
+ <aside id="detailDrawer" class="detail-drawer" role="dialog" aria-modal="true" aria-label="文献详细信息" hidden></aside>
+ <div id="toast" class="toast" role="status" aria-live="polite"></div>
+ <script src="assets/data.js"></script><script src="assets/app.js"></script>
+</body>
+</html>
