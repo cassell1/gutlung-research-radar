@@ -25,7 +25,7 @@
 
 **第三步：** 在 GitHub 仓库 Settings → Secrets and variables → Actions 创建 `GOOGLE_SERVICE_ACCOUNT_JSON`，填入服务账号 JSON。**不要把 JSON 密钥提交到仓库、HTML或公开代码里。**
 
-**第四步：** 仓库 Settings → Pages 选择 GitHub Actions。Workflow `publish.yml` 会在北京时间约09:30尝试读取Google Sheets并发布新索引，也可手动点击 `Run workflow`。**尚未设置Google凭据时仍可成功发布已经打包的历史数据快照，但不会声称同步了最新数据。** GitHub Action 调度并不是精确时钟，可能延迟。
+**第四步：** 仓库 Settings → Pages 选择 GitHub Actions。Workflow `publish.yml` 会在北京时间约12:30尝试读取Google Sheets并发布新索引，也可手动点击 `Run workflow`。**尚未设置Google凭据时仍可成功发布已经打包的历史数据快照，但不会声称同步了最新数据。** GitHub Action 调度并不是精确时钟，可能延迟。
 
 **第五步：** 打开 Pages 生成的网站 URL；就可以在手机和电脑访问同一个文献索引。
 
@@ -44,7 +44,7 @@
 - `data/snapshot.json`：可审计的结构化快照。
 - `scripts/make_snapshot.py`：在有已导出的本地 `.xlsx` 时重建网页数据快照，**仅使用 artifact_tool 读取表格**。
 - `scripts/sync_google_sheets.py`：已部署时通过 Google Sheets API 只读同步（不会执行文献发现）。
-- `.github/workflows/publish.yml`：每天北京时间约09:30尝试部署静态网站。
+- `.github/workflows/publish.yml`：每天北京时间约12:30尝试部署静态网站。
 - 不导出 Sheets 原“备注”列、用户的任何健康信息或私人研究实验日志。发布前仍需自行审查数据是否适合公开。
 
 ## 下一阶段（提高检索质量，优先于页面花哨功能）
